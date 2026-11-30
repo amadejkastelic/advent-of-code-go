@@ -33,14 +33,6 @@ func NewAOCClient(opts ...AoCOption) (AoCClient, error) {
 		opt(client)
 	}
 
-	if client.token == "" {
-		fmt.Print("Input token: ")
-		_, err := fmt.Scan(&client.token)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	return client, nil
 }
 
@@ -97,6 +89,15 @@ func (c *aocClient) fetchSimpleInput(year int, day int) (string, error) {
 }
 
 func (c *aocClient) fetchActualInput(year int, day int) (string, error) {
+	tokenFromOption := c.token != ""
+	if !tokenFromOption {
+		token, err := resolveToken()
+		if err != nil {
+			return "", err
+		}
+		c.token = token
+	}
+
 	client := &http.Client{}
 	req, err := http.NewRequest("GET", fmt.Sprintf(c.url+"/input", year, day), nil)
 	if err != nil {
@@ -118,6 +119,11 @@ func (c *aocClient) fetchActualInput(year int, day int) (string, error) {
 	}()
 
 	if resp.StatusCode != http.StatusOK {
+		if !tokenFromOption && resp.StatusCode != http.StatusNotFound {
+			if err := clearCachedToken(); err != nil {
+				fmt.Printf("failed to clear cached token: %v\n", err)
+			}
+		}
 		return "", fmt.Errorf("failed to fetch input: status code %d", resp.StatusCode)
 	}
 

@@ -11,7 +11,7 @@ import (
 
 var (
 	initPtr   = flag.Bool("init", false, "Initialize solution template")
-	yearPtr   = flag.Int("year", 2025, "Year of AoC puzzle")
+	yearPtr   = flag.Int("year", 2026, "Year of AoC puzzle")
 	dayPtr    = flag.Int("day", 1, "Day of AoC puzzle")
 	simplePtr = flag.Bool("simple", false, "Fetch simple input")
 )
