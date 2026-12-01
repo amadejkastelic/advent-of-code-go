@@ -28,7 +28,7 @@ in
 preCommitHooks.run {
   src = ../.;
   hooks = {
-    nixfmt-rfc-style.enable = true;
+    nixfmt.enable = true;
     gofmt.enable = true;
     golangci-lint = {
       enable = true;
