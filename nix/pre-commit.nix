@@ -29,23 +29,11 @@ preCommitHooks.run {
   src = ../.;
   hooks = {
     nixfmt.enable = true;
-    gofmt.enable = true;
     golangci-lint = {
       enable = true;
       extraPackages = [ goWithProxy ];
     };
-    golines = {
-      enable = true;
-      settings.flags = "-m 100 --dry-run";
-    };
     gotest = {
-      enable = true;
-      extraPackages = [
-        goWithProxy
-        cgoSetupHook
-      ];
-    };
-    govet = {
       enable = true;
       extraPackages = [
         goWithProxy

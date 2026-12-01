@@ -78,7 +78,13 @@ func solvePart2(start *graph.Node, target string) any {
 	return dfs(start, target, false, false, make(map[string]bool), make(map[State]int))
 }
 
-func dfs(node *graph.Node, target string, hasDac, hasFft bool, visited map[string]bool, cache map[State]int) int {
+func dfs(
+	node *graph.Node,
+	target string,
+	hasDac, hasFft bool,
+	visited map[string]bool,
+	cache map[State]int,
+) int {
 	if node.ID == "dac" {
 		hasDac = true
 	}

@@ -62,8 +62,13 @@ func solvePart1(instructions []string) int {
 			panic("what?")
 		}
 
-		for y := utils.ValOrPanic(strconv.Atoi(from[1])); y <= utils.ValOrPanic(strconv.Atoi(to[1])); y++ {
-			for x := utils.ValOrPanic(strconv.Atoi(from[0])); x <= utils.ValOrPanic(strconv.Atoi(to[0])); x++ {
+		x0 := utils.ValOrPanic(strconv.Atoi(from[0]))
+		y0 := utils.ValOrPanic(strconv.Atoi(from[1]))
+		x1 := utils.ValOrPanic(strconv.Atoi(to[0]))
+		y1 := utils.ValOrPanic(strconv.Atoi(to[1]))
+
+		for y := y0; y <= y1; y++ {
+			for x := x0; x <= x1; x++ {
 				switch action {
 				case "on":
 					status[utils.Point2D{X: x, Y: y}] = true
@@ -108,8 +113,13 @@ func solvePart2(instructions []string) any {
 			panic("what?")
 		}
 
-		for y := utils.ValOrPanic(strconv.Atoi(from[1])); y <= utils.ValOrPanic(strconv.Atoi(to[1])); y++ {
-			for x := utils.ValOrPanic(strconv.Atoi(from[0])); x <= utils.ValOrPanic(strconv.Atoi(to[0])); x++ {
+		x0 := utils.ValOrPanic(strconv.Atoi(from[0]))
+		y0 := utils.ValOrPanic(strconv.Atoi(from[1]))
+		x1 := utils.ValOrPanic(strconv.Atoi(to[0]))
+		y1 := utils.ValOrPanic(strconv.Atoi(to[1]))
+
+		for y := y0; y <= y1; y++ {
+			for x := x0; x <= x1; x++ {
 				switch action {
 				case "on":
 					status[utils.Point2D{X: x, Y: y}]++

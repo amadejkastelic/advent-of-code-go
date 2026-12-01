@@ -40,7 +40,11 @@ func main() {
 	}
 	if *part == 2 || *part == 0 {
 		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(points, &Polygon{Vertices: points}), time.Since(start))
+		fmt.Printf(
+			"Part 2: %v, took: %v\n",
+			solvePart2(points, &Polygon{Vertices: points}),
+			time.Since(start),
+		)
 	}
 }
 
@@ -92,8 +96,10 @@ func (p *Polygon) Contains(point *Point) bool {
 		v1 := p.Vertices[i]
 		v2 := p.Vertices[(i+1)%n]
 
-		if (v1.Y == v2.Y && point.Y == v1.Y && point.X >= min(v1.X, v2.X) && point.X <= max(v1.X, v2.X)) ||
-			(v1.X == v2.X && point.X == v1.X && point.Y >= min(v1.Y, v2.Y) && point.Y <= max(v1.Y, v2.Y)) {
+		horizontal := v1.Y == v2.Y && point.Y == v1.Y
+		vertical := v1.X == v2.X && point.X == v1.X
+		if (horizontal && point.X >= min(v1.X, v2.X) && point.X <= max(v1.X, v2.X)) ||
+			(vertical && point.Y >= min(v1.Y, v2.Y) && point.Y <= max(v1.Y, v2.Y)) {
 			return true
 		}
 

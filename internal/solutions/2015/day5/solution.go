@@ -39,8 +39,10 @@ func main() {
 }
 
 var (
-	vowelsRe    = regexp.MustCompile(`[aeiou].*[aeiou].*[aeiou]`)
-	doubleRe    = regexp.MustCompile(`aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|nn|oo|pp|qq|rr|ss|tt|uu|vv|ww|xx|yy|zz`)
+	vowelsRe = regexp.MustCompile(`[aeiou].*[aeiou].*[aeiou]`)
+	doubleRe = regexp.MustCompile(
+		`aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|nn|oo|pp|qq|rr|ss|tt|uu|vv|ww|xx|yy|zz`,
+	)
 	forbiddenRe = regexp.MustCompile(`ab|cd|pq|xy`)
 )
 

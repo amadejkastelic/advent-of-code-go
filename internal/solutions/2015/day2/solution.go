@@ -30,7 +30,10 @@ func main() {
 		panic(err)
 	}
 
-	presents := sliceutils.Map(strings.Split(strings.Trim(string(puzzle), "\n"), "\n"), PresentFromString)
+	presents := sliceutils.Map(
+		strings.Split(strings.Trim(string(puzzle), "\n"), "\n"),
+		PresentFromString,
+	)
 
 	if *part == 1 || *part == 0 {
 		start := time.Now()

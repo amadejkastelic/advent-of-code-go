@@ -25,7 +25,9 @@ func main() {
 		if err := initSolutionTemplate(*yearPtr, *dayPtr); err != nil {
 			panic(err)
 		}
-		fmt.Println("Initialized solution template: " + fmt.Sprintf(pathTemplate, *yearPtr, *dayPtr))
+		fmt.Println(
+			"Initialized solution template: " + fmt.Sprintf(pathTemplate, *yearPtr, *dayPtr),
+		)
 		return
 	}
 
