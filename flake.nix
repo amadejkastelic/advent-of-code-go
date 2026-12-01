@@ -99,6 +99,10 @@
           aarch64-linux = self.packages.aarch64-linux;
           aarch64-darwin = self.packages.aarch64-darwin;
         };
+        # nix-github-actions pins macos-14, which GitHub retired on 2026-11-02
+        platforms = nix-github-actions.lib.githubPlatforms // {
+          aarch64-darwin = "macos-latest";
+        };
       };
     };
 }
