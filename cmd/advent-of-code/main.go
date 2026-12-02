@@ -19,7 +19,7 @@ var (
 	generatePtr = flag.Bool("generate", false, "Regenerate the list of imported solutions")
 	yearPtr     = flag.Int("year", 2026, "Year of AoC puzzle")
 	dayPtr      = flag.Int("day", 1, "Day of AoC puzzle")
-	partPtr     = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve all parts.")
+	partPtr     = flag.Int("part", 0, "Part to solve (1 or 2). If 0, solve all parts.")
 	simplePtr   = flag.Bool("simple", false, "Fetch simple input")
 	inputPtr    = flag.String("input", "", "Path to input file. Fetched automatically if empty.")
 )
@@ -46,7 +46,8 @@ func main() {
 	solution, ok := registry.Get(*yearPtr, *dayPtr)
 	if !ok {
 		panic(fmt.Sprintf(
-			"No solution registered for %d day %d (-init creates one, -generate refreshes imports, "+
+			"No solution registered for %d day %d "+
+				"(-init creates one, -generate refreshes imports, "+
 				"-tags lpsolve enables lp_solve solutions)",
 			*yearPtr, *dayPtr,
 		))

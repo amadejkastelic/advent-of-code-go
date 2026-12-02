@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"go/format"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -80,7 +81,8 @@ func GenerateImports() error {
 		if tag != "" {
 			name = "all_" + tag + ".go"
 		}
-		if err := writeImports(filepath.Join(filepath.Dir(importsFile), name), tag, pkgs); err != nil {
+		file := filepath.Join(filepath.Dir(importsFile), name)
+		if err := writeImports(file, tag, pkgs); err != nil {
 			return err
 		}
 	}
@@ -142,7 +144,7 @@ func findSolutions() ([]solutionPkg, error) {
 				tag = string(m[1])
 			}
 			found = append(found, solutionPkg{
-				importPath: fmt.Sprintf("%s/%s/%s/%s", modulePath, solutionsDir, y.Name(), d.Name()),
+				importPath: path.Join(modulePath, solutionsDir, y.Name(), d.Name()),
 				tag:        tag,
 			})
 		}
