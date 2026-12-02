@@ -6,6 +6,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/amadejkastelic/advent-of-code-go/internal/utils"
 )
 
 var (
@@ -20,79 +22,46 @@ func main() {
 		panic("Input file path is required")
 	}
 
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
+	puzzle := strings.TrimSpace(string(utils.ValOrPanic(os.ReadFile(*inputPath))))
 
 	if *part == 1 || *part == 0 {
 		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(string(puzzle)), time.Since(start))
+		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(puzzle), time.Since(start))
 	}
 	if *part == 2 || *part == 0 {
 		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(string(puzzle)), time.Since(start))
+		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(puzzle), time.Since(start))
 	}
 }
 
-var waypoints = map[string]int{
-	"r": 0,
-	"o": 1,
-	"y": 2,
-	"g": 3,
-	"b": 4,
-	"v": 5,
-}
+const numWaypoints = 6
 
-const waypointOrder = "roygbv"
+var waypoints = func() (w [256]int8) {
+	for i, c := range "roygbv" {
+		w[c] = int8(i)
+	}
+	return w
+}()
 
-func solvePart1(program string) any {
+func solvePart1(program string) int {
 	pos := 0
 	result := 0
-	for _, p := range strings.Trim(program, "\n") {
-		next := waypoints[string(p)]
-		if next < pos {
-			result += len(waypoints) - pos + next
-		} else if next > pos {
-			result += next - pos
-		} else {
-			result += len(waypoints)
-		}
+	for i := range len(program) {
+		next := int(waypoints[program[i]])
+		result += (next-pos+numWaypoints-1)%numWaypoints + 1
 		pos = next
 	}
 
 	return result
 }
 
-func solvePart2(puzzle string) any {
-	program := make(map[rune]int, len(waypoints))
-	for _, p := range strings.TrimSpace(puzzle) {
-		program[p]++
-	}
-
-	pos := 0
-	result := 0
-	for range len(strings.TrimSpace(puzzle)) {
-		furthest := -1
-		maxDistance := -1
-		for next, color := range waypointOrder {
-			if program[color] == 0 {
-				continue
-			}
-			distance := (next - pos + len(waypoints)) % len(waypoints)
-			if distance == 0 {
-				distance = len(waypoints)
-			}
-			if distance > maxDistance {
-				maxDistance = distance
-				furthest = next
-			}
+func solvePart2(puzzle string) int {
+	minIndex := numWaypoints
+	for i := range len(puzzle) {
+		if idx := int(waypoints[puzzle[i]]); idx != 0 && idx < minIndex {
+			minIndex = idx
 		}
-
-		result += maxDistance
-		program[rune(waypointOrder[furthest])]--
-		pos = furthest
 	}
 
-	return result
+	return numWaypoints*len(puzzle) - (numWaypoints - minIndex)
 }
