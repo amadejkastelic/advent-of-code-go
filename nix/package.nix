@@ -7,5 +7,9 @@ pkgs.buildGoModule {
   tags = [ "lpsolve" ];
   doCheck = true;
   buildInputs = [ pkgs.lp_solve ];
+  env = {
+    CGO_CFLAGS = "-I${pkgs.lp_solve}/include/lpsolve";
+    CGO_LDFLAGS = "-L${pkgs.lp_solve}/lib -llpsolve55";
+  };
   subPackages = [ "cmd/advent-of-code" ];
 }
