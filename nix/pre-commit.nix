@@ -18,6 +18,7 @@ let
   goWithProxy = pkgs.writeShellScriptBin "go" ''
     export GOPROXY="file://${deps}"
     export GOSUMDB="off"
+    export GOFLAGS="-tags=lpsolve ''${GOFLAGS:-}"
     exec ${pkgs.go}/bin/go "$@"
   '';
 
