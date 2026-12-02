@@ -18,7 +18,6 @@ let
   goWithProxy = pkgs.writeShellScriptBin "go" ''
     export GOPROXY="file://${deps}"
     export GOSUMDB="off"
-    export GOFLAGS="-tags=lpsolve ''${GOFLAGS:-}"
     exec ${pkgs.go}/bin/go "$@"
   '';
 
@@ -36,6 +35,7 @@ preCommitHooks.run {
     };
     gotest = {
       enable = true;
+      settings.flags = "-tags lpsolve";
       extraPackages = [
         goWithProxy
         cgoSetupHook
