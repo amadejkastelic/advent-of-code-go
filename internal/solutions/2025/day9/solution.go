@@ -1,50 +1,28 @@
-package main
+package day9
 
 import (
-	"flag"
 	"fmt"
-	"os"
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/amadejkastelic/advent-of-code-go/internal/mathutils"
 	"github.com/amadejkastelic/advent-of-code-go/internal/sliceutils"
 )
 
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
-)
+func init() {
+	registry.Register(2025, 9, solve)
+}
 
-func main() {
-	flag.Parse()
-
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
-
+func solve(puzzle []byte) []registry.Part {
 	points := []*Point{}
 	for line := range strings.SplitSeq(strings.Trim(string(puzzle), "\n"), "\n") {
 		points = append(points, PointFromString(line))
 	}
 
-	if *part == 1 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(points), time.Since(start))
-	}
-	if *part == 2 || *part == 0 {
-		start := time.Now()
-		fmt.Printf(
-			"Part 2: %v, took: %v\n",
-			solvePart2(points, &Polygon{Vertices: points}),
-			time.Since(start),
-		)
+	return []registry.Part{
+		func() any { return solvePart1(points) },
+		func() any { return solvePart2(points, &Polygon{Vertices: points}) },
 	}
 }
 

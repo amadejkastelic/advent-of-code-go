@@ -1,36 +1,20 @@
-package main
+package day2
 
 import (
-	"flag"
-	"fmt"
-	"os"
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 	"strings"
-	"time"
-
-	"github.com/amadejkastelic/advent-of-code-go/internal/utils"
 )
 
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
-)
+func init() {
+	registry.Register(2026, 2, solve)
+}
 
-func main() {
-	flag.Parse()
+func solve(raw []byte) []registry.Part {
+	puzzle := strings.TrimSpace(string(raw))
 
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle := strings.TrimSpace(string(utils.ValOrPanic(os.ReadFile(*inputPath))))
-
-	if *part == 1 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(puzzle), time.Since(start))
-	}
-	if *part == 2 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(puzzle), time.Since(start))
+	return []registry.Part{
+		func() any { return solvePart1(puzzle) },
+		func() any { return solvePart2(puzzle) },
 	}
 }
 

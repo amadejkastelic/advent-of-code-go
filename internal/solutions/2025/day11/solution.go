@@ -1,18 +1,10 @@
-package main
+package day11
 
 import (
-	"flag"
-	"fmt"
-	"os"
 	"strings"
-	"time"
 
 	"github.com/amadejkastelic/advent-of-code-go/internal/graph"
-)
-
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 )
 
 func GraphFromString(input string) *graph.Graph {
@@ -28,33 +20,28 @@ func GraphFromString(input string) *graph.Graph {
 	return g
 }
 
-func main() {
-	flag.Parse()
+func init() {
+	registry.Register(2025, 11, solve)
+}
 
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
-
+func solve(puzzle []byte) []registry.Part {
 	g := GraphFromString(string(puzzle))
 
-	if *part == 1 || *part == 0 {
-		startNode, ok := g.GetNode("you")
-		if ok {
-			start := time.Now()
-			fmt.Printf("Part 1: %v, took: %v\n", solvePart1(startNode, "out"), time.Since(start))
-		}
-	}
-	if *part == 2 || *part == 0 {
-		startNode, ok := g.GetNode("svr")
-		if ok {
-			start := time.Now()
-			fmt.Printf("Part 2: %v, took: %v\n", solvePart2(startNode, "out"), time.Since(start))
-		}
+	return []registry.Part{
+		func() any {
+			startNode, ok := g.GetNode("you")
+			if !ok {
+				return nil
+			}
+			return solvePart1(startNode, "out")
+		},
+		func() any {
+			startNode, ok := g.GetNode("svr")
+			if !ok {
+				return nil
+			}
+			return solvePart2(startNode, "out")
+		},
 	}
 }
 

@@ -1,13 +1,12 @@
-package main
+//go:build lpsolve
+
+package day10
 
 import (
-	"flag"
-	"fmt"
-	"os"
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 	"slices"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/draffensperger/golp"
 
@@ -17,11 +16,6 @@ import (
 
 const maxPresses = 1000
 
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
-)
-
 func parseInput(s string) []*Machine {
 	machines := make([]*Machine, 0)
 	for line := range strings.SplitSeq(strings.Trim(s, "\n"), "\n") {
@@ -30,27 +24,16 @@ func parseInput(s string) []*Machine {
 	return machines
 }
 
-func main() {
-	flag.Parse()
+func init() {
+	registry.Register(2025, 10, solve)
+}
 
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
-
+func solve(puzzle []byte) []registry.Part {
 	machines := parseInput(string(puzzle))
 
-	if *part == 1 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(machines), time.Since(start))
-	}
-	if *part == 2 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(machines), time.Since(start))
+	return []registry.Part{
+		func() any { return solvePart1(machines) },
+		func() any { return solvePart2(machines) },
 	}
 }
 

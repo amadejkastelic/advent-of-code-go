@@ -1,40 +1,21 @@
-package main
+package day5
 
 import (
-	"flag"
-	"fmt"
-	"os"
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 	"regexp"
 	"strings"
-	"time"
 )
 
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
-)
+func init() {
+	registry.Register(2015, 5, solve)
+}
 
-func main() {
-	flag.Parse()
-
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
-
+func solve(puzzle []byte) []registry.Part {
 	ss := strings.Split(strings.Trim(string(puzzle), "\n"), "\n")
 
-	if *part == 1 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(ss), time.Since(start))
-	}
-	if *part == 2 || *part == 0 {
-		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(ss), time.Since(start))
+	return []registry.Part{
+		func() any { return solvePart1(ss) },
+		func() any { return solvePart2(ss) },
 	}
 }
 

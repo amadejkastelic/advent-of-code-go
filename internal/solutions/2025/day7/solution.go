@@ -1,18 +1,10 @@
-package main
+package day7
 
 import (
-	"flag"
-	"fmt"
-	"os"
+	"github.com/amadejkastelic/advent-of-code-go/internal/registry"
 	"strings"
-	"time"
 
 	"github.com/amadejkastelic/advent-of-code-go/internal/utils"
-)
-
-var (
-	inputPath = flag.String("input", "", "Path to input file")
-	part      = flag.Int("part", 0, "Part of the puzzle to solve (1 or 2). If 0, solve both parts.")
 )
 
 func parseInput(inp string) ([][]rune, *Point) {
@@ -32,27 +24,20 @@ func parseInput(inp string) ([][]rune, *Point) {
 	return area, startP
 }
 
-func main() {
-	flag.Parse()
+func init() {
+	registry.Register(2025, 7, solve)
+}
 
-	if *inputPath == "" {
-		panic("Input file path is required")
-	}
-
-	puzzle, err := os.ReadFile(*inputPath)
-	if err != nil {
-		panic(err)
-	}
-
-	if *part == 1 || *part == 0 {
-		area, startP := parseInput(string(puzzle))
-		start := time.Now()
-		fmt.Printf("Part 1: %v, took: %v\n", solvePart1(area, startP), time.Since(start))
-	}
-	if *part == 2 || *part == 0 {
-		area, startP := parseInput(string(puzzle))
-		start := time.Now()
-		fmt.Printf("Part 2: %v, took: %v\n", solvePart2(area, startP), time.Since(start))
+func solve(puzzle []byte) []registry.Part {
+	return []registry.Part{
+		func() any {
+			area, startP := parseInput(string(puzzle))
+			return solvePart1(area, startP)
+		},
+		func() any {
+			area, startP := parseInput(string(puzzle))
+			return solvePart2(area, startP)
+		},
 	}
 }
 
