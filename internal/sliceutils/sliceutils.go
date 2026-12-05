@@ -97,6 +97,34 @@ func Combinations[T any](input []T, n int) [][]T {
 	return result
 }
 
+func SequencesUpTo[T any](input []T, maxN int) [][]T {
+	result := [][]T{}
+	current := make([]T, 0, maxN)
+
+	var helper func(int)
+
+	helper = func(n int) {
+		if n > 0 {
+			sequence := make([]T, len(current))
+			copy(sequence, current)
+			result = append(result, sequence)
+		}
+
+		if n == maxN {
+			return
+		}
+
+		for _, item := range input {
+			current = append(current, item)
+			helper(n + 1)
+			current = current[:len(current)-1]
+		}
+	}
+
+	helper(0)
+	return result
+}
+
 func CombinationsWithReplacement[T any](input []T, n int) [][]T {
 	var helper func(int, int, []T)
 	result := [][]T{}
