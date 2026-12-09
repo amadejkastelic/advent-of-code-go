@@ -31,4 +31,5 @@ import (
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day6"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day7"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day8"
+	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day9"
 )
