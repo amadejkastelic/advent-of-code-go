@@ -1,5 +1,7 @@
 package utils
 
+import "container/heap"
+
 type Item[T any] struct {
 	value T
 	index int
@@ -41,4 +43,40 @@ func (pq *Queue[T]) PopFirst() T {
 		(*pq)[i].index = i
 	}
 	return item.value
+}
+
+type PriorityQueue[T any] struct {
+	items prioritized[T]
+}
+
+func (pq *PriorityQueue[T]) Len() int { return pq.items.Len() }
+
+func (pq *PriorityQueue[T]) Push(value T, priority int) {
+	heap.Push(&pq.items, prioritizedItem[T]{value: value, priority: priority})
+}
+
+func (pq *PriorityQueue[T]) Pop() (T, int) {
+	item := heap.Pop(&pq.items).(prioritizedItem[T])
+	return item.value, item.priority
+}
+
+type prioritizedItem[T any] struct {
+	value    T
+	priority int
+}
+
+type prioritized[T any] []prioritizedItem[T]
+
+func (p prioritized[T]) Len() int           { return len(p) }
+func (p prioritized[T]) Less(i, j int) bool { return p[i].priority < p[j].priority }
+func (p prioritized[T]) Swap(i, j int)      { p[i], p[j] = p[j], p[i] }
+
+func (p *prioritized[T]) Push(x any) { *p = append(*p, x.(prioritizedItem[T])) }
+
+func (p *prioritized[T]) Pop() any {
+	old := *p
+	n := len(old)
+	item := old[n-1]
+	*p = old[:n-1]
+	return item
 }
