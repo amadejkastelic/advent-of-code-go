@@ -25,6 +25,7 @@ import (
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2025/day9"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day1"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day10"
+	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day11"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day2"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day3"
 	_ "github.com/amadejkastelic/advent-of-code-go/internal/solutions/2026/day4"
