@@ -25,7 +25,12 @@ func solve(puzzle []byte) []registry.Part {
 	}
 }
 
-var directions = []utils.Direction{utils.DirectionUp, utils.DirectionDown, utils.DirectionLeft, utils.DirectionRight}
+var directions = []utils.Direction{
+	utils.DirectionUp,
+	utils.DirectionDown,
+	utils.DirectionLeft,
+	utils.DirectionRight,
+}
 
 type State string
 
