@@ -144,7 +144,8 @@ func (m *Machine) candidates(x, y int) []rune {
 	for shape, connects := range shapes {
 		fits := true
 		for direction, connection := range traces {
-			if (connects[direction] && connection == Cannot) || (!connects[direction] && connection == Must) {
+			if (connects[direction] && connection == Cannot) ||
+				(!connects[direction] && connection == Must) {
 				fits = false
 				break
 			}
