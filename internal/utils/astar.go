@@ -10,7 +10,12 @@ type searchNode[T any] struct {
 	cost  int
 }
 
-func AStar[T comparable](start T, next func(T) []Edge[T], goal func(T) bool, heuristic func(T) int) int {
+func AStar[T comparable](
+	start T,
+	next func(T) []Edge[T],
+	goal func(T) bool,
+	heuristic func(T) int,
+) int {
 	estimate := func(state T) int {
 		if heuristic == nil {
 			return 0
