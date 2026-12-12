@@ -42,6 +42,8 @@ func NewHasher(seed string) *Hasher {
 }
 
 // Was used for part 1
+//
+//nolint:unused // kept for reference
 func (h *Hasher) extend(n uint64) string {
 	step := 1
 	var tmpSeed strings.Builder
