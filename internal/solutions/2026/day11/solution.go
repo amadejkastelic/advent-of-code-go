@@ -238,7 +238,8 @@ func (c *Counter) merge(ranges []Range) {
 			end = starts[i+1] - 1
 		}
 
-		if last := len(c.ranges) - 1; last >= 0 && c.ranges[last].count == count && c.ranges[last].end+1 == start {
+		last := len(c.ranges) - 1
+		if last >= 0 && c.ranges[last].count == count && c.ranges[last].end+1 == start {
 			c.ranges[last].end = end
 			continue
 		}
