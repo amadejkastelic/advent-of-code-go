@@ -88,7 +88,10 @@ func (r *Room) Mundane() *Gadget {
 }
 
 func (r *Room) open(p utils.Point2D) bool {
-	return p.Y >= 0 && p.Y < len(r.layout) && p.X >= 0 && p.X < len(r.layout[p.Y]) && r.layout[p.Y][p.X] == '.'
+	return p.Y >= 0 &&
+		p.Y < len(r.layout) &&
+		p.X >= 0 && p.X < len(r.layout[p.Y]) &&
+		r.layout[p.Y][p.X] == '.'
 }
 
 func (r *Room) distances(start utils.Point2D) map[utils.Point2D]int {
@@ -174,12 +177,22 @@ func (r *Room) shortestPaths(inner map[byte]*Gadget, starts ...Node) map[Node]in
 		room := inner[r.template[curr.pos.Y][curr.pos.X]]
 		for _, to := range exits {
 			if to != curr.port && room[curr.port][to] < inf {
-				edges = append(edges, utils.Edge[Node]{To: Node{pos: curr.pos, port: to}, Cost: room[curr.port][to]})
+				edges = append(
+					edges,
+					utils.Edge[Node]{
+						To:   Node{pos: curr.pos, port: to},
+						Cost: room[curr.port][to],
+					})
 			}
 		}
 		if curr.port < LeftEdge {
 			if next := *curr.pos.Move(utils.Direction(curr.port)); r.inside(next) {
-				edges = append(edges, utils.Edge[Node]{To: Node{pos: next, port: curr.port ^ 1}, Cost: 1})
+				edges = append(
+					edges,
+					utils.Edge[Node]{
+						To:   Node{pos: next, port: curr.port ^ 1},
+						Cost: 1,
+					})
 			}
 		}
 
